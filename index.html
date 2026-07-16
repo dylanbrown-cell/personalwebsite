@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dylan Brown</title>
+  <meta name="description" content="Dylan Brown — personal website: experience, education, and achievements.">
+
+  <!-- Open Graph so shared links preview nicely -->
+  <meta property="og:title" content="Dylan Brown">
+  <meta property="og:description" content="Experience, education, and achievements of Dylan Brown.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/headshot.jpg">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231d4ed8'/%3E%3Ctext x='32' y='42' font-family='Helvetica,Arial,sans-serif' font-size='28' font-weight='700' fill='white' text-anchor='middle'%3EDB%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-nav" id="top">
+    <div class="nav-inner">
+      <a class="nav-name" href="#top">Dylan Brown</a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#photos">Photos</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-photo">
+          <!-- Replace assets/headshot.jpg with your headshot (square, ≥800px works best) -->
+          <img src="assets/headshot.jpg" alt="Portrait of Dylan Brown"
+               onerror="this.parentElement.classList.add('photo-missing')">
+          <div class="photo-placeholder" aria-hidden="true">DB</div>
+        </div>
+        <div class="hero-text">
+          <p class="hero-kicker">Hello, I'm</p>
+          <h1>Dylan Brown</h1>
+          <!-- PLACEHOLDER: your one-line tagline, e.g. "Software Engineer at BillionToOne" -->
+          <p class="hero-tagline">[Your role / tagline goes here]</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="assets/resume.pdf" target="_blank" rel="noopener">View Resume</a>
+            <!-- PLACEHOLDER: replace # with your LinkedIn URL -->
+            <a class="btn btn-outline" href="#" target="_blank" rel="noopener">LinkedIn</a>
+            <!-- PLACEHOLDER: replace with your preferred public email -->
+            <a class="btn btn-outline" href="mailto:you@example.com">Email Me</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section id="about" class="section">
+      <div class="container">
+        <h2>About</h2>
+        <div class="about-text">
+          <!-- PLACEHOLDER: 2–3 short paragraphs about who you are -->
+          <p>[First paragraph: who you are and what you do today — your current role,
+             the kind of work you focus on, and what you enjoy most about it.]</p>
+          <p>[Second paragraph: your background — how you got here, the path through
+             your education and earlier roles, and the thread that ties it together.]</p>
+          <p>[Third paragraph (optional): what drives you — interests outside work,
+             things you're learning, what you're looking to do next.]</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCE ============ -->
+    <section id="experience" class="section section-alt">
+      <div class="container">
+        <h2>Experience</h2>
+        <div class="timeline">
+
+          <!-- PLACEHOLDER entries — replace with real roles from your resume, most recent first -->
+          <article class="timeline-item">
+            <div class="timeline-marker current" aria-hidden="true"></div>
+            <div class="timeline-card">
+              <div class="timeline-head">
+                <h3>[Current Job Title]</h3>
+                <span class="timeline-dates">[Start] – Present</span>
+              </div>
+              <p class="timeline-org">[Company Name] · [Location]</p>
+              <ul>
+                <li>[Key responsibility or accomplishment — lead with impact and numbers where possible.]</li>
+                <li>[Another highlight — a project you drove, a system you built, a result you delivered.]</li>
+                <li>[A third highlight — collaboration, leadership, or scope of the role.]</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-card">
+              <div class="timeline-head">
+                <h3>[Previous Job Title]</h3>
+                <span class="timeline-dates">[Start] – [End]</span>
+              </div>
+              <p class="timeline-org">[Company Name] · [Location]</p>
+              <ul>
+                <li>[Highlight from this role.]</li>
+                <li>[Another highlight.]</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-card">
+              <div class="timeline-head">
+                <h3>[Earlier Job Title / Internship]</h3>
+                <span class="timeline-dates">[Start] – [End]</span>
+              </div>
+              <p class="timeline-org">[Company Name] · [Location]</p>
+              <ul>
+                <li>[Highlight from this role.]</li>
+              </ul>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EDUCATION ============ -->
+    <section id="education" class="section">
+      <div class="container">
+        <h2>Education</h2>
+        <div class="edu-list">
+
+          <!-- PLACEHOLDER entries — replace with real degrees -->
+          <article class="edu-card">
+            <h3>[Degree, e.g. B.S. in Computer Science]</h3>
+            <p class="edu-school">[University Name]</p>
+            <p class="edu-dates">[Start Year] – [End Year]</p>
+            <p class="edu-notes">[Honors, GPA, notable coursework, clubs, or activities.]</p>
+          </article>
+
+          <article class="edu-card">
+            <h3>[Other Degree or Certification]</h3>
+            <p class="edu-school">[Institution Name]</p>
+            <p class="edu-dates">[Start Year] – [End Year]</p>
+            <p class="edu-notes">[Details.]</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ACHIEVEMENTS ============ -->
+    <section id="achievements" class="section section-alt">
+      <div class="container">
+        <h2>Achievements</h2>
+        <div class="achievement-grid">
+
+          <!-- PLACEHOLDER cards — awards, publications, projects, certifications -->
+          <article class="achievement-card">
+            <div class="achievement-icon" aria-hidden="true">🏆</div>
+            <h3>[Award or Honor]</h3>
+            <p>[One or two sentences: what it was, who awarded it, and why it mattered.]</p>
+          </article>
+
+          <article class="achievement-card">
+            <div class="achievement-icon" aria-hidden="true">📄</div>
+            <h3>[Publication or Talk]</h3>
+            <p>[Title, venue, year — link it if it's online.]</p>
+          </article>
+
+          <article class="achievement-card">
+            <div class="achievement-icon" aria-hidden="true">🚀</div>
+            <h3>[Project]</h3>
+            <p>[A project you're proud of — what it does and what you built it with.]</p>
+          </article>
+
+          <article class="achievement-card">
+            <div class="achievement-icon" aria-hidden="true">🎓</div>
+            <h3>[Certification]</h3>
+            <p>[Name, issuer, year.]</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PHOTOS ============ -->
+    <section id="photos" class="section">
+      <div class="container">
+        <h2>Photos</h2>
+        <p class="section-note">A few snapshots — work, travel, and life.</p>
+        <div class="photo-grid">
+          <!-- PLACEHOLDER: drop images into assets/photos/ and swap these figures.
+               Delete this whole section if you'd rather not include a gallery. -->
+          <figure class="photo-tile empty"><figcaption>Photo 1</figcaption></figure>
+          <figure class="photo-tile empty"><figcaption>Photo 2</figcaption></figure>
+          <figure class="photo-tile empty"><figcaption>Photo 3</figcaption></figure>
+          <!-- Real photo tile looks like:
+          <figure class="photo-tile">
+            <img src="assets/photos/example.jpg" alt="Describe the photo" loading="lazy">
+            <figcaption>Short caption</figcaption>
+          </figure>
+          -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact" class="section section-contact">
+      <div class="container">
+        <h2>Get in Touch</h2>
+        <p>Whether it's about work, a project, or just to say hello — I'd love to hear from you.</p>
+        <div class="hero-actions">
+          <!-- PLACEHOLDER: same email + LinkedIn as the hero -->
+          <a class="btn btn-primary" href="mailto:you@example.com">you@example.com</a>
+          <a class="btn btn-outline btn-outline-light" href="#" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> Dylan Brown</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
