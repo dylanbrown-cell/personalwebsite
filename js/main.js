@@ -100,19 +100,6 @@ if (photoGrid) {
   runPhotoLayout();
 }
 
-// Ocean-wave background (injected so every page gets it), gently reactive to scroll
-const waves = document.createElement('div');
-waves.className = 'bg-waves';
-waves.setAttribute('aria-hidden', 'true');
-waves.innerHTML =
-  '<svg class="wave-a" viewBox="0 0 1440 240" preserveAspectRatio="none"><path fill="currentColor" d="M0,120 C240,40 480,200 720,120 C960,40 1200,200 1440,120 L1440,240 L0,240 Z"></path></svg>' +
-  '<svg class="wave-b" viewBox="0 0 1440 260" preserveAspectRatio="none"><path fill="currentColor" d="M0,140 C300,60 520,220 780,140 C1040,60 1240,210 1440,150 L1440,260 L0,260 Z"></path></svg>' +
-  '<svg class="wave-c" viewBox="0 0 1440 280" preserveAspectRatio="none"><path fill="currentColor" d="M0,150 C260,230 520,70 760,150 C1000,230 1240,80 1440,150 L1440,280 L0,280 Z"></path></svg>';
-document.body.appendChild(waves);
-const waveA = waves.querySelector('.wave-a');
-const waveB = waves.querySelector('.wave-b');
-const waveC = waves.querySelector('.wave-c');
-
 // Scroll progress bar + back-to-top button (injected so every page gets them)
 const progress = document.createElement('div');
 progress.className = 'scroll-progress';
@@ -125,6 +112,7 @@ toTop.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
 document.body.appendChild(toTop);
 
 const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const siteNav = document.querySelector('.site-nav');
 toTop.addEventListener('click', () => {
   window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
 });
@@ -136,13 +124,7 @@ const render = () => {
   const pct = height > 0 ? (scrollTop / height) * 100 : 0;
   progress.style.width = pct + '%';
   toTop.classList.toggle('show', scrollTop > 600);
-
-  // Parallax the wave layers at different rates so the background drifts as you scroll
-  if (!prefersReduced) {
-    waveA.style.transform = 'translate3d(' + (scrollTop * 0.020) + 'px,' + (scrollTop * 0.075) + 'px,0)';
-    waveB.style.transform = 'translate3d(' + (-scrollTop * 0.028) + 'px,' + (scrollTop * 0.120) + 'px,0)';
-    waveC.style.transform = 'translate3d(' + (scrollTop * 0.016) + 'px,' + (scrollTop * 0.045) + 'px,0)';
-  }
+  siteNav && siteNav.classList.toggle('scrolled', scrollTop > 8);
   ticking = false;
 };
 const onScroll = () => {
@@ -150,6 +132,17 @@ const onScroll = () => {
 };
 window.addEventListener('scroll', onScroll, { passive: true });
 render();
+
+// Spotlight hover — cards softly illuminate under the pointer (mouse only)
+if (window.matchMedia('(pointer: fine)').matches && !prefersReduced) {
+  document.addEventListener('pointermove', (e) => {
+    const card = e.target.closest && e.target.closest('.xp-card, .skill-card, .ach-card, .related-card');
+    if (!card) return;
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }, { passive: true });
+}
 
 // Scroll reveal — fade elements in as they enter the viewport
 const revealEls = document.querySelectorAll('.reveal');
