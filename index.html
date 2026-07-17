@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dylan Brown</title>
-  <meta name="description" content="Dylan Brown — personal website: experience, education, and achievements.">
+  <meta name="description" content="Dylan Brown — molecular biology researcher and operations-minded student bridging science and business. Experience, education, and achievements.">
 
   <!-- Open Graph so shared links preview nicely -->
   <meta property="og:title" content="Dylan Brown">
-  <meta property="og:description" content="Experience, education, and achievements of Dylan Brown.">
+  <meta property="og:description" content="Molecular biology researcher and operations-minded student bridging science and business.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/headshot.jpg">
+  <meta property="og:image" content="assets/img/headshot.jpg">
 
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231d4ed8'/%3E%3Ctext x='32' y='42' font-family='Helvetica,Arial,sans-serif' font-size='28' font-weight='700' fill='white' text-anchor='middle'%3EDB%3C/text%3E%3C/svg%3E">
 
@@ -24,18 +24,25 @@
 
   <header class="site-nav" id="top">
     <div class="nav-inner">
-      <a class="nav-name" href="#top">Dylan Brown</a>
-      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-      <nav class="nav-links">
-        <a href="#about">About</a>
-        <a href="#experience">Experience</a>
-        <a href="#education">Education</a>
-        <a href="#achievements">Achievements</a>
-        <a href="#photos">Photos</a>
-        <a href="#contact">Contact</a>
-      </nav>
+      <a class="nav-name" href="#top"><span class="dot"></span>Dylan Brown</a>
+      <div class="nav-right">
+        <nav class="nav-links">
+          <a href="#about">About</a>
+          <a href="#experience">Experience</a>
+          <a href="#skills">Skills</a>
+          <a href="#education">Education</a>
+          <a href="#achievements">Achievements</a>
+          <a href="#photos">Photos</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button class="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+        </button>
+        <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -45,22 +52,41 @@
     <section class="hero">
       <div class="container hero-inner">
         <div class="hero-photo">
-          <!-- Replace assets/headshot.jpg with your headshot (square, ≥800px works best) -->
-          <img src="assets/headshot.jpg" alt="Portrait of Dylan Brown"
+          <img src="assets/img/headshot.jpg" alt="Portrait of Dylan Brown"
                onerror="this.parentElement.classList.add('photo-missing')">
           <div class="photo-placeholder" aria-hidden="true">DB</div>
         </div>
         <div class="hero-text">
           <p class="hero-kicker">Hello, I'm</p>
-          <h1>Dylan Brown</h1>
-          <!-- PLACEHOLDER: your one-line tagline, e.g. "Software Engineer at BillionToOne" -->
-          <p class="hero-tagline">[Your role / tagline goes here]</p>
+          <h1>Dylan <span class="grad">Brown</span></h1>
+          <p class="hero-tagline">Molecular biology researcher &amp; operations-minded student bridging science and business.</p>
+          <p class="hero-blurb">
+            I'm a Molecular &amp; Medical Microbiology student at UC Davis fascinated by
+            the business side of science — how strong execution turns research into
+            real-world impact. My work spans clinical diagnostics, cancer and vaccine
+            research, and e-commerce operations.
+          </p>
+          <div class="hero-meta">
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              Del Mar &amp; Davis, CA
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"></path><path d="M6 12v5c0 1 2.7 2.5 6 2.5s6-1.5 6-2.5v-5"></path></svg>
+              B.S. Microbiology, UC Davis
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7h-3V5a2 2 0 0 0-2-2H9a2 2 0 0 0-2 2v2H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"></path></svg>
+              Accessioner @ BillionToOne
+            </span>
+          </div>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="assets/resume.pdf" target="_blank" rel="noopener">View Resume</a>
-            <!-- PLACEHOLDER: replace # with your LinkedIn URL -->
-            <a class="btn btn-outline" href="#" target="_blank" rel="noopener">LinkedIn</a>
-            <!-- PLACEHOLDER: replace with your preferred public email -->
-            <a class="btn btn-outline" href="mailto:you@example.com">Email Me</a>
+            <a class="btn btn-primary" href="assets/resume.pdf" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"></path></svg>
+              View Resume
+            </a>
+            <a class="btn btn-outline" href="https://www.linkedin.com/in/dylanbrown-9047b424a" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn btn-outline" href="mailto:dylbrown@ucdavis.edu">Email Me</a>
           </div>
         </div>
       </div>
@@ -69,15 +95,43 @@
     <!-- ============ ABOUT ============ -->
     <section id="about" class="section">
       <div class="container">
-        <h2>About</h2>
-        <div class="about-text">
-          <!-- PLACEHOLDER: 2–3 short paragraphs about who you are -->
-          <p>[First paragraph: who you are and what you do today — your current role,
-             the kind of work you focus on, and what you enjoy most about it.]</p>
-          <p>[Second paragraph: your background — how you got here, the path through
-             your education and earlier roles, and the thread that ties it together.]</p>
-          <p>[Third paragraph (optional): what drives you — interests outside work,
-             things you're learning, what you're looking to do next.]</p>
+        <div class="section-head">
+          <span class="eyebrow">About</span>
+          <h2>Where science meets execution</h2>
+        </div>
+        <div class="about-grid">
+          <div class="about-text">
+            <p>
+              I'm an undergraduate at <strong>UC Davis</strong> studying Molecular and Medical
+              Microbiology with a minor in Quantitative Biology and Bioinformatics. Today I
+              work as an <strong>accessioner at BillionToOne</strong>, processing clinical
+              specimens in a high-throughput molecular diagnostics lab, and I research
+              plasmin-mediated proteolysis in ovarian cancer models in the Tushir-Singh Lab
+              at the UC Davis School of Medicine.
+            </p>
+            <p>
+              My path has moved between the bench and the business side of science — from
+              universal-influenza-vaccine work and independent biometrics research at
+              <strong>Scripps Research</strong>, to optimizing e-commerce operations across
+              hundreds of SKUs, to founding a small NFC/RFID product venture in high school.
+              The thread that ties it together is a fascination with how strong operations
+              turn scientific ideas into products that reach people.
+            </p>
+            <p>
+              My goal is to help biotech and pharma companies improve processes, scale
+              operations, and support the development of impactful therapies and technologies.
+              Outside the lab you'll usually find me snowboarding, on a soccer pitch, or
+              somewhere out exploring.
+            </p>
+          </div>
+          <aside class="about-aside">
+            <h3>At a glance</h3>
+            <div class="fact-row"><span class="k">Based in</span><span class="v">Del Mar &amp; Davis, CA</span></div>
+            <div class="fact-row"><span class="k">Studying</span><span class="v">Molecular &amp; Medical Microbiology</span></div>
+            <div class="fact-row"><span class="k">Currently</span><span class="v">Accessioner @ BillionToOne</span></div>
+            <div class="fact-row"><span class="k">Research</span><span class="v">Ovarian cancer proteolysis</span></div>
+            <div class="fact-row"><span class="k">Focus</span><span class="v">Biotech operations &amp; strategy</span></div>
+          </aside>
         </div>
       </div>
     </section>
@@ -85,52 +139,236 @@
     <!-- ============ EXPERIENCE ============ -->
     <section id="experience" class="section section-alt">
       <div class="container">
-        <h2>Experience</h2>
+        <div class="section-head">
+          <span class="eyebrow">Experience</span>
+          <h2>What I've been working on</h2>
+        </div>
         <div class="timeline">
 
-          <!-- PLACEHOLDER entries — replace with real roles from your resume, most recent first -->
-          <article class="timeline-item">
-            <div class="timeline-marker current" aria-hidden="true"></div>
-            <div class="timeline-card">
-              <div class="timeline-head">
-                <h3>[Current Job Title]</h3>
-                <span class="timeline-dates">[Start] – Present</span>
+          <!-- BillionToOne -->
+          <article class="xp current">
+            <div class="xp-dot" aria-hidden="true"></div>
+            <div class="xp-card">
+              <div class="xp-body">
+                <div class="xp-main">
+                  <div class="xp-head">
+                    <h3 class="xp-title">Accessioner</h3>
+                    <span class="xp-dates">Jun 2026 – Present</span>
+                  </div>
+                  <p class="xp-org">BillionToOne · Menlo Park, CA</p>
+                  <div class="xp-tags">
+                    <span class="tag sci">Molecular Diagnostics</span>
+                    <span class="tag sci">CLIA</span>
+                  </div>
+                  <ul class="xp-list">
+                    <li>Process and accession clinical specimens in a high-throughput molecular diagnostics lab, ensuring accurate identification, labeling, and CLIA-compliant documentation.</li>
+                    <li>Perform plasma and buffy coat isolation following established SOPs and sample-handling procedures.</li>
+                    <li>Work alongside lab operations and leadership to understand the strategic and commercial drivers behind scaling a public precision-diagnostics company.</li>
+                  </ul>
+                </div>
+                <figure class="xp-media">
+                  <img src="assets/img/billiontoone.jpg" alt="Dylan Brown at BillionToOne" loading="lazy">
+                  <figcaption>BillionToOne — Menlo Park, CA</figcaption>
+                </figure>
               </div>
-              <p class="timeline-org">[Company Name] · [Location]</p>
-              <ul>
-                <li>[Key responsibility or accomplishment — lead with impact and numbers where possible.]</li>
-                <li>[Another highlight — a project you drove, a system you built, a result you delivered.]</li>
-                <li>[A third highlight — collaboration, leadership, or scope of the role.]</li>
-              </ul>
             </div>
           </article>
 
-          <article class="timeline-item">
-            <div class="timeline-marker" aria-hidden="true"></div>
-            <div class="timeline-card">
-              <div class="timeline-head">
-                <h3>[Previous Job Title]</h3>
-                <span class="timeline-dates">[Start] – [End]</span>
+          <!-- Tushir-Singh Lab -->
+          <article class="xp current">
+            <div class="xp-dot" aria-hidden="true"></div>
+            <div class="xp-card">
+              <div class="xp-body">
+                <div class="xp-main">
+                  <div class="xp-head">
+                    <h3 class="xp-title">Undergraduate Researcher</h3>
+                    <span class="xp-dates">Jan 2026 – Present</span>
+                  </div>
+                  <p class="xp-org">Tushir-Singh Lab, UC Davis School of Medicine · Davis, CA</p>
+                  <div class="xp-tags">
+                    <span class="tag sci">Oncology</span>
+                    <span class="tag sci">Protein Biochemistry</span>
+                  </div>
+                  <ul class="xp-list">
+                    <li>Study plasmin-mediated proteolysis in ovarian cancer models in Prof. Jogender Tushir-Singh's lab.</li>
+                    <li>Evaluate the inhibitory efficacy of Textilinin, Aprotinin 2P, and Aprotinin WT through protein expression and cleavage analysis.</li>
+                  </ul>
+                </div>
+                <figure class="xp-media">
+                  <img src="assets/img/davislab.jpg" alt="Dylan Brown in the lab at UC Davis" loading="lazy">
+                  <figcaption>UC Davis School of Medicine</figcaption>
+                </figure>
               </div>
-              <p class="timeline-org">[Company Name] · [Location]</p>
-              <ul>
-                <li>[Highlight from this role.]</li>
-                <li>[Another highlight.]</li>
-              </ul>
             </div>
           </article>
 
-          <article class="timeline-item">
-            <div class="timeline-marker" aria-hidden="true"></div>
-            <div class="timeline-card">
-              <div class="timeline-head">
-                <h3>[Earlier Job Title / Internship]</h3>
-                <span class="timeline-dates">[Start] – [End]</span>
+          <!-- Handshake AI -->
+          <article class="xp">
+            <div class="xp-dot" aria-hidden="true"></div>
+            <div class="xp-card">
+              <div class="xp-body no-media">
+                <div class="xp-main">
+                  <div class="xp-head">
+                    <h3 class="xp-title">AI Training Specialist</h3>
+                    <span class="xp-dates">Mar 2026 – Present</span>
+                  </div>
+                  <p class="xp-org">Handshake AI · Remote</p>
+                  <div class="xp-tags">
+                    <span class="tag biz">AI Evaluation</span>
+                  </div>
+                  <ul class="xp-list">
+                    <li>Evaluate AI-generated text, image, video, and speech outputs against structured rubrics.</li>
+                    <li>Assess instruction-following, factual accuracy, visual quality, content fidelity, and overall model performance.</li>
+                  </ul>
+                </div>
               </div>
-              <p class="timeline-org">[Company Name] · [Location]</p>
-              <ul>
-                <li>[Highlight from this role.]</li>
-              </ul>
+            </div>
+          </article>
+
+          <!-- Scripps Research -->
+          <article class="xp">
+            <div class="xp-dot" aria-hidden="true"></div>
+            <div class="xp-card">
+              <div class="xp-body">
+                <div class="xp-main">
+                  <div class="xp-head">
+                    <h3 class="xp-title">Project Intern &amp; Laboratory Assistant</h3>
+                    <span class="xp-dates">Summers 2024 &amp; 2025</span>
+                  </div>
+                  <p class="xp-org">Scripps Research Translational Institute · La Jolla, CA</p>
+                  <div class="xp-tags">
+                    <span class="tag sci">Vaccine Research</span>
+                    <span class="tag sci">Biometrics</span>
+                  </div>
+                  <ul class="xp-list">
+                    <li>Designed and executed an independent biometrics study with the Corsano 287-2B wearable under Dr. Jay Pandit, collecting 1,000+ hours of physiological data on sleep and cardiovascular patterns.</li>
+                    <li>Analyzed large-scale datasets to identify correlations between physiological trends and sleep quality.</li>
+                    <li>Contributed to Dr. Andrew Ward's universal influenza vaccine team, characterizing antibody–antigen interactions across conserved epitopes using molecular assays and protein characterization.</li>
+                  </ul>
+                </div>
+                <figure class="xp-media">
+                  <img src="assets/img/scripps-ward.jpg" alt="Dylan Brown at Scripps Research" loading="lazy">
+                  <figcaption>Ward Lab, Scripps Research</figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+
+          <!-- Express Diesel -->
+          <article class="xp">
+            <div class="xp-dot" aria-hidden="true"></div>
+            <div class="xp-card">
+              <div class="xp-body">
+                <div class="xp-main">
+                  <div class="xp-head">
+                    <h3 class="xp-title">Business &amp; E-Commerce Associate</h3>
+                    <span class="xp-dates">2025</span>
+                  </div>
+                  <p class="xp-org">Express Diesel USA · San Diego, CA</p>
+                  <div class="xp-tags">
+                    <span class="tag biz">E-Commerce</span>
+                    <span class="tag biz">Operations</span>
+                  </div>
+                  <ul class="xp-list">
+                    <li>Optimized digital sales operations and pricing strategy across 600+ SKUs to improve conversion rates and margins.</li>
+                    <li>Built an AI-assisted workflow to integrate Bosch diesel product videos across the eBay storefront, contributing to a 15% quarterly sales increase.</li>
+                  </ul>
+                </div>
+                <figure class="xp-media">
+                  <img src="assets/img/expressdiesel.jpg" alt="Express Diesel USA" loading="lazy">
+                  <figcaption>Express Diesel USA</figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+
+          <!-- Tap'n It Tech -->
+          <article class="xp">
+            <div class="xp-dot" aria-hidden="true"></div>
+            <div class="xp-card">
+              <div class="xp-body no-media">
+                <div class="xp-main">
+                  <div class="xp-head">
+                    <h3 class="xp-title">Founder</h3>
+                    <span class="xp-dates">2023 – 2024</span>
+                  </div>
+                  <p class="xp-org">Tap'n It Tech</p>
+                  <div class="xp-tags">
+                    <span class="tag biz">Founder</span>
+                    <span class="tag biz">Product</span>
+                  </div>
+                  <ul class="xp-list">
+                    <li>Founded an NFC/RFID venture creating custom objects that digitally link to URLs with a tap, generating $3K+ in revenue.</li>
+                    <li>Earned a top regional score in a Business Plan and Product Pitch competition.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Skills</span>
+          <h2>Tools &amp; techniques</h2>
+        </div>
+        <div class="skills-grid">
+
+          <article class="skill-card">
+            <h3>
+              <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.31l-5.16 8.94A2 2 0 0 0 6.57 21h10.86a2 2 0 0 0 1.73-2.75L14 9.31V2"></path><path d="M8.5 2h7M7 16h10"></path></svg></span>
+              Molecular Biology
+            </h3>
+            <div class="chips">
+              <span class="chip">PCR</span>
+              <span class="chip">Gel electrophoresis</span>
+              <span class="chip">Illumina sequencing</span>
+              <span class="chip">Protein purification</span>
+              <span class="chip">BLI</span>
+              <span class="chip">ELISA</span>
+              <span class="chip">Antibody–antigen analysis</span>
+              <span class="chip">Plasma &amp; buffy coat isolation</span>
+              <span class="chip">Protein expression</span>
+              <span class="chip">HIPAA / CLIA workflows</span>
+              <span class="chip">LIS documentation</span>
+            </div>
+          </article>
+
+          <article class="skill-card">
+            <h3>
+              <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M9 9h6v6H9zM9 1v2M15 1v2M9 21v2M15 21v2M1 9h2M1 15h2M21 9h2M21 15h2"></path></svg></span>
+              AI &amp; Automation
+            </h3>
+            <div class="chips">
+              <span class="chip">Claude Code</span>
+              <span class="chip">OpenClaw</span>
+              <span class="chip">Lovable</span>
+              <span class="chip">Python</span>
+              <span class="chip">Data cleaning &amp; normalization</span>
+              <span class="chip">AI-assisted workflows</span>
+              <span class="chip">Model evaluation</span>
+            </div>
+          </article>
+
+          <article class="skill-card">
+            <h3>
+              <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"></path><path d="M18 17V9M13 17V5M8 17v-3"></path></svg></span>
+              Business &amp; Operations
+            </h3>
+            <div class="chips">
+              <span class="chip">E-commerce optimization</span>
+              <span class="chip">Pricing strategy</span>
+              <span class="chip">Supply chain logistics</span>
+              <span class="chip">Project management</span>
+              <span class="chip">Cross-functional collaboration</span>
+              <span class="chip">Team leadership</span>
+              <span class="chip">Scientific writing</span>
+              <span class="chip">Public speaking</span>
             </div>
           </article>
 
@@ -139,24 +377,28 @@
     </section>
 
     <!-- ============ EDUCATION ============ -->
-    <section id="education" class="section">
+    <section id="education" class="section section-alt">
       <div class="container">
-        <h2>Education</h2>
+        <div class="section-head">
+          <span class="eyebrow">Education</span>
+          <h2>Where I've studied</h2>
+        </div>
         <div class="edu-list">
 
-          <!-- PLACEHOLDER entries — replace with real degrees -->
           <article class="edu-card">
-            <h3>[Degree, e.g. B.S. in Computer Science]</h3>
-            <p class="edu-school">[University Name]</p>
-            <p class="edu-dates">[Start Year] – [End Year]</p>
-            <p class="edu-notes">[Honors, GPA, notable coursework, clubs, or activities.]</p>
+            <span class="xp-dates">Expected Jun 2028</span>
+            <h3 class="edu-degree">B.S. in Molecular &amp; Medical Microbiology</h3>
+            <p class="edu-school">University of California, Davis</p>
+            <p class="edu-meta">Minor in Quantitative Biology &amp; Bioinformatics · GPA 3.70</p>
+            <p class="edu-notes">Coursework spanning molecular biology, bioinformatics, and quantitative analysis, alongside undergraduate research and the AI Student Collective.</p>
           </article>
 
           <article class="edu-card">
-            <h3>[Other Degree or Certification]</h3>
-            <p class="edu-school">[Institution Name]</p>
-            <p class="edu-dates">[Start Year] – [End Year]</p>
-            <p class="edu-notes">[Details.]</p>
+            <span class="xp-dates">2021 – 2025</span>
+            <h3 class="edu-degree">High School Diploma</h3>
+            <p class="edu-school">Canyon Crest Academy</p>
+            <p class="edu-meta">San Diego, CA</p>
+            <p class="edu-notes"><strong>AP Scholar with Distinction.</strong> Founded Tap'n It Tech and earned a top regional score in a business plan and product pitch competition.</p>
           </article>
 
         </div>
@@ -164,34 +406,48 @@
     </section>
 
     <!-- ============ ACHIEVEMENTS ============ -->
-    <section id="achievements" class="section section-alt">
+    <section id="achievements" class="section">
       <div class="container">
-        <h2>Achievements</h2>
-        <div class="achievement-grid">
+        <div class="section-head">
+          <span class="eyebrow">Achievements</span>
+          <h2>Highlights &amp; honors</h2>
+        </div>
+        <div class="ach-grid">
 
-          <!-- PLACEHOLDER cards — awards, publications, projects, certifications -->
-          <article class="achievement-card">
-            <div class="achievement-icon" aria-hidden="true">🏆</div>
-            <h3>[Award or Honor]</h3>
-            <p>[One or two sentences: what it was, who awarded it, and why it mattered.]</p>
+          <article class="ach-card">
+            <div class="ach-icon" aria-hidden="true">🏅</div>
+            <h3>Presidential Gold Volunteer Service Award</h3>
+            <p>Recognized for outstanding sustained community service.</p>
           </article>
 
-          <article class="achievement-card">
-            <div class="achievement-icon" aria-hidden="true">📄</div>
-            <h3>[Publication or Talk]</h3>
-            <p>[Title, venue, year — link it if it's online.]</p>
+          <article class="ach-card">
+            <div class="ach-icon" aria-hidden="true">🎓</div>
+            <h3>AP Scholar with Distinction</h3>
+            <p>Awarded for high performance across multiple AP examinations.</p>
           </article>
 
-          <article class="achievement-card">
-            <div class="achievement-icon" aria-hidden="true">🚀</div>
-            <h3>[Project]</h3>
-            <p>[A project you're proud of — what it does and what you built it with.]</p>
+          <article class="ach-card">
+            <div class="ach-icon" aria-hidden="true">🔬</div>
+            <h3>Independent Biometrics Study</h3>
+            <p>Designed and ran a wearable-device study at Scripps Research, collecting 1,000+ hours of physiological data on sleep and cardiovascular patterns.</p>
           </article>
 
-          <article class="achievement-card">
-            <div class="achievement-icon" aria-hidden="true">🎓</div>
-            <h3>[Certification]</h3>
-            <p>[Name, issuer, year.]</p>
+          <article class="ach-card">
+            <div class="ach-icon" aria-hidden="true">🧬</div>
+            <h3>AI Student Collective</h3>
+            <p>Analyzing clinical data from 300+ patients in Python to support diabetes risk prediction, cleaning and normalizing datasets for modeling.</p>
+          </article>
+
+          <article class="ach-card">
+            <div class="ach-icon" aria-hidden="true">🚀</div>
+            <h3>Founder, Tap'n It Tech</h3>
+            <p>Built an NFC/RFID product venture to $3K+ in revenue and a top regional pitch-competition score.</p>
+          </article>
+
+          <article class="ach-card">
+            <div class="ach-icon" aria-hidden="true">⚽</div>
+            <h3>Certified Soccer Referee</h3>
+            <p>Officiated 50+ games for youth players across San Diego County over three-plus years.</p>
           </article>
 
         </div>
@@ -199,22 +455,46 @@
     </section>
 
     <!-- ============ PHOTOS ============ -->
-    <section id="photos" class="section">
+    <section id="photos" class="section section-alt">
       <div class="container">
-        <h2>Photos</h2>
-        <p class="section-note">A few snapshots — work, travel, and life.</p>
+        <div class="section-head">
+          <span class="eyebrow">Photos</span>
+          <h2>Life outside the lab</h2>
+          <p class="section-sub">A few snapshots — travel, sport, and the people I love.</p>
+        </div>
         <div class="photo-grid">
-          <!-- PLACEHOLDER: drop images into assets/photos/ and swap these figures.
-               Delete this whole section if you'd rather not include a gallery. -->
-          <figure class="photo-tile empty"><figcaption>Photo 1</figcaption></figure>
-          <figure class="photo-tile empty"><figcaption>Photo 2</figcaption></figure>
-          <figure class="photo-tile empty"><figcaption>Photo 3</figcaption></figure>
-          <!-- Real photo tile looks like:
           <figure class="photo-tile">
-            <img src="assets/photos/example.jpg" alt="Describe the photo" loading="lazy">
-            <figcaption>Short caption</figcaption>
+            <img src="assets/img/alaska.jpg" alt="Dylan in Alaska" loading="lazy">
+            <figcaption>Alaska</figcaption>
           </figure>
-          -->
+          <figure class="photo-tile">
+            <img src="assets/img/snowboard.jpg" alt="Snowboarding" loading="lazy">
+            <figcaption>Snowboarding</figcaption>
+          </figure>
+          <figure class="photo-tile">
+            <img src="assets/img/soccer.jpg" alt="Playing soccer" loading="lazy">
+            <figcaption>On the pitch</figcaption>
+          </figure>
+          <figure class="photo-tile">
+            <img src="assets/img/basketball.jpg" alt="Playing basketball" loading="lazy">
+            <figcaption>Hoops</figcaption>
+          </figure>
+          <figure class="photo-tile">
+            <img src="assets/img/coco.jpg" alt="Coco" loading="lazy">
+            <figcaption>Coco</figcaption>
+          </figure>
+          <figure class="photo-tile">
+            <img src="assets/img/withdad.jpg" alt="With my dad" loading="lazy">
+            <figcaption>With Dad</figcaption>
+          </figure>
+          <figure class="photo-tile">
+            <img src="assets/img/withmom.jpg" alt="With my mom" loading="lazy">
+            <figcaption>With Mom</figcaption>
+          </figure>
+          <figure class="photo-tile">
+            <img src="assets/img/life.jpg" alt="Everyday life" loading="lazy">
+            <figcaption>Everyday life</figcaption>
+          </figure>
         </div>
       </div>
     </section>
@@ -222,12 +502,12 @@
     <!-- ============ CONTACT ============ -->
     <section id="contact" class="section section-contact">
       <div class="container">
+        <span class="eyebrow">Contact</span>
         <h2>Get in Touch</h2>
-        <p>Whether it's about work, a project, or just to say hello — I'd love to hear from you.</p>
+        <p>Whether it's about work, research, a project, or just to say hello — I'd love to hear from you.</p>
         <div class="hero-actions">
-          <!-- PLACEHOLDER: same email + LinkedIn as the hero -->
-          <a class="btn btn-primary" href="mailto:you@example.com">you@example.com</a>
-          <a class="btn btn-outline btn-outline-light" href="#" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn btn-primary" href="mailto:dylbrown@ucdavis.edu">dylbrown@ucdavis.edu</a>
+          <a class="btn btn-outline btn-outline-light" href="https://www.linkedin.com/in/dylanbrown-9047b424a" target="_blank" rel="noopener">LinkedIn</a>
         </div>
       </div>
     </section>
@@ -237,6 +517,11 @@
   <footer class="site-footer">
     <div class="container">
       <p>© <span id="year"></span> Dylan Brown</p>
+      <div class="footer-links">
+        <a href="mailto:dylbrown@ucdavis.edu">Email</a>
+        <a href="https://www.linkedin.com/in/dylanbrown-9047b424a" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="assets/resume.pdf" target="_blank" rel="noopener">Resume</a>
+      </div>
     </div>
   </footer>
 

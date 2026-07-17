@@ -1,1 +1,11 @@
 .DS_Store
+
+# Large original photos (web-ready copies live in assets/img/)
+assets/photos/
+
+# Extra source documents not served by the site
+assets/Dylan_biotech.pdf
+assets/Profile.pdf
+
+# Legacy scratch folder
+db stuff/
