@@ -65,14 +65,36 @@ html {
   scroll-padding-top: calc(var(--nav-height) + 16px);
 }
 
+html { background: var(--bg); }
+
 body {
   font-family: var(--sans);
   color: var(--body);
-  background: var(--bg);
+  background: transparent;   /* lets the ocean-wave layer show through plain sections */
   line-height: 1.68;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  transition: background 0.3s ease, color 0.3s ease;
+  transition: color 0.3s ease;
+}
+
+/* ---------- Ocean-wave background (subtle, scroll-reactive) ---------- */
+.bg-waves {
+  position: fixed; inset: 0; z-index: -1;
+  overflow: hidden; pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.bg-waves svg {
+  position: absolute; left: -12%; width: 124%;
+  height: auto; will-change: transform;
+}
+.bg-waves .wave-a { top: 4%;  color: var(--accent);   opacity: 0.06; }
+.bg-waves .wave-b { top: 34%; color: var(--accent-2); opacity: 0.05; }
+.bg-waves .wave-c { top: 66%; color: var(--accent);   opacity: 0.05; }
+:root[data-theme="dark"] .bg-waves .wave-a { opacity: 0.10; }
+:root[data-theme="dark"] .bg-waves .wave-b { opacity: 0.09; }
+:root[data-theme="dark"] .bg-waves .wave-c { opacity: 0.09; }
+@media (prefers-reduced-motion: reduce) {
+  .bg-waves svg { transform: none !important; }
 }
 
 .container {
@@ -83,7 +105,8 @@ body {
 
 h1, h2, h3, h4 { color: var(--ink); line-height: 1.18; font-weight: 700; }
 
-a { color: var(--accent); text-decoration: none; }
+/* Inline hot links match body text (no blue); underline on hover keeps them discoverable */
+a { color: var(--ink); text-decoration: none; }
 a:hover { text-decoration: underline; }
 
 img { max-width: 100%; display: block; }
@@ -426,14 +449,17 @@ img { max-width: 100%; display: block; }
 .ach-card h3 { font-size: 1.04rem; margin-bottom: 7px; }
 .ach-card p { font-size: 0.93rem; color: var(--muted); }
 
-/* ---------- Photos ---------- */
-.photo-grid { columns: 3 240px; column-gap: 16px; }
+/* ---------- Photos (JS-assisted masonry grid; landscape spans wider) ---------- */
+.photo-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; grid-auto-rows: 8px; }
 .photo-tile {
-  break-inside: avoid; margin-bottom: 16px;
+  grid-row-end: span 34; /* replaced by JS once the image loads */
+  align-self: start;      /* shrink to the image height instead of stretching */
+  margin: 0;
   border-radius: var(--radius); overflow: hidden;
   border: 1px solid var(--border); background: var(--surface);
   box-shadow: var(--shadow-sm); position: relative;
 }
+.photo-tile.wide { grid-column: span 2; }
 .photo-tile img { width: 100%; height: auto; display: block; transition: transform 0.4s ease; }
 .photo-tile:hover img { transform: scale(1.04); }
 .photo-tile figcaption {
@@ -468,6 +494,30 @@ img { max-width: 100%; display: block; }
 .site-footer a:hover { color: var(--accent); }
 .footer-links { display: flex; gap: 18px; justify-content: center; margin-top: 10px; }
 
+/* ---------- Scroll progress bar ---------- */
+.scroll-progress {
+  position: fixed; top: 0; left: 0; height: 3px; width: 0;
+  z-index: 200; pointer-events: none;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  transition: width 0.08s linear;
+}
+
+/* ---------- Back-to-top button ---------- */
+.to-top {
+  position: fixed; right: 22px; bottom: 22px; z-index: 150;
+  width: 46px; height: 46px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--accent); color: #fff; border: none; cursor: pointer;
+  box-shadow: var(--shadow-lg);
+  opacity: 0; transform: translateY(12px) scale(0.9); pointer-events: none;
+  transition: opacity 0.25s, transform 0.25s, background 0.15s;
+}
+.to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+.to-top:hover { background: var(--accent-dark); transform: translateY(-2px); }
+.to-top svg { width: 20px; height: 20px; }
+:root[data-theme="dark"] .to-top { color: #0b1120; }
+@media (max-width: 460px) { .to-top { right: 14px; bottom: 14px; } }
+
 /* ---------- Scroll reveal ---------- */
 .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.6s ease, transform 0.6s ease; }
 .reveal.in-view { opacity: 1; transform: none; }
@@ -483,7 +533,7 @@ img { max-width: 100%; display: block; }
 .xp-more { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--border-strong); }
 .xp-more a {
   display: inline-flex; align-items: center; gap: 7px;
-  font-size: 0.88rem; font-weight: 700; color: var(--accent);
+  font-size: 0.88rem; font-weight: 700; color: var(--ink);
 }
 .xp-more a svg { width: 15px; height: 15px; transition: transform 0.15s; }
 .xp-more a:hover { text-decoration: none; }
@@ -631,6 +681,20 @@ img { max-width: 100%; display: block; }
 /* ---------- "How I work" mini-section on home ---------- */
 .throughline { max-width: 860px; }
 
+/* ---------- Feature block (image + content side by side) ---------- */
+.feature-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 44px; align-items: center; }
+.feature-media {
+  border-radius: var(--radius); overflow: hidden;
+  border: 1px solid var(--border); box-shadow: var(--shadow);
+}
+.feature-media img { width: 100%; height: 100%; object-fit: cover; display: block; aspect-ratio: 4 / 3; }
+.feature-role { font-size: 1.2rem; letter-spacing: -0.01em; margin-bottom: 2px; }
+.feature-org { font-size: 0.98rem; color: var(--muted); margin-bottom: 14px; }
+.feature-org strong { color: var(--ink); font-weight: 700; }
+@media (max-width: 760px) {
+  .feature-grid { grid-template-columns: 1fr; gap: 26px; }
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
   .about-grid { grid-template-columns: 1fr; gap: 28px; }
@@ -666,11 +730,12 @@ img { max-width: 100%; display: block; }
   .section { padding: 64px 0; }
   .xp-media { flex-direction: column; }
   .xp-media img { height: 220px; }
-  .photo-grid { columns: 2 160px; }
+  .photo-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (max-width: 460px) {
-  .photo-grid { columns: 1; }
+  .photo-grid { grid-template-columns: 1fr; }
+  .photo-tile.wide { grid-column: span 1; }
   .xp-head { flex-direction: column; }
 }
 

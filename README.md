@@ -10,15 +10,20 @@ an in-depth account of the work, and external sources.
 
 ```
 index.html                  Home / single-scroll portfolio
-experience/                 One detail page per role
+                            (About, Experience, Skills, Education,
+                             Service, Additional Projects, Photos, Contact)
+experience/                 One detail page per role / activity
   billiontoone.html
   tushir-singh-lab.html
-  scripps.html
+  scripps-pandit.html       Scripps — Digital Medicine (Summer 2025)
+  scripps-ward.html         Scripps — Vaccine Research (Summer 2024)
   handshake-ai.html
   express-diesel.html
   tapnit-tech.html
+  partners-in-health.html   Founder, PIH Engage (Service)
 css/style.css               All styling (light + dark themes via [data-theme])
-js/main.js                  Theme toggle, mobile nav, scroll-spy, scroll-reveal
+js/main.js                  Theme toggle, mobile nav, scroll-spy, scroll-reveal,
+                            scroll-progress bar, back-to-top button
 assets/
   resume.pdf                Linked from the hero and footers
   img/                      Web-ready images used across the site
