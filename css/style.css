@@ -475,6 +475,162 @@ img { max-width: 100%; display: block; }
 .reveal.d2 { transition-delay: 0.12s; }
 .reveal.d3 { transition-delay: 0.18s; }
 
+/* =====================================================================
+   Detail-page components (experience/*.html)
+   ===================================================================== */
+
+/* "View full breakdown" link on timeline cards */
+.xp-more { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--border-strong); }
+.xp-more a {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: 0.88rem; font-weight: 700; color: var(--accent);
+}
+.xp-more a svg { width: 15px; height: 15px; transition: transform 0.15s; }
+.xp-more a:hover { text-decoration: none; }
+.xp-more a:hover svg { transform: translate(2px, -2px); }
+
+/* Inline external links get a small ↗ affordance */
+.link-out::after { content: "\2197"; font-size: 0.82em; margin-left: 2px; opacity: 0.7; }
+
+/* Back link */
+.back-link {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: 0.9rem; font-weight: 600; color: var(--muted); margin-bottom: 22px;
+}
+.back-link:hover { color: var(--accent); text-decoration: none; }
+.back-link svg { width: 16px; height: 16px; }
+
+/* Detail hero */
+.detail-hero { padding: 40px 0 30px; position: relative; overflow: hidden; }
+.detail-hero::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(55% 60% at 88% 0%, color-mix(in srgb, var(--accent) 13%, transparent) 0%, transparent 60%);
+}
+.detail-hero .container { position: relative; }
+.detail-eyebrow { color: var(--accent); font-weight: 600; font-size: 0.92rem; letter-spacing: 0.03em; }
+.detail-hero h1 {
+  font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; letter-spacing: -0.03em;
+  margin: 6px 0 10px;
+}
+.detail-org { font-size: 1.12rem; color: var(--body); font-weight: 500; }
+.detail-org a { font-weight: 700; }
+.detail-meta { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 14px 0 18px; }
+.detail-meta span { display: inline-flex; align-items: center; gap: 7px; font-size: 0.9rem; color: var(--muted); }
+.detail-meta svg { width: 16px; height: 16px; color: var(--accent); }
+.detail-hero .xp-tags { margin: 0 0 22px; }
+.detail-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* Detail body */
+.detail-main { padding: 20px 0 80px; }
+.detail-section { max-width: 860px; margin: 0 auto; padding: 30px 0; }
+.detail-section + .detail-section { border-top: 1px solid var(--border); }
+.detail-section > h2 {
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 3vw, 1.95rem); font-weight: 600; letter-spacing: -0.01em;
+  margin-bottom: 6px;
+}
+.detail-section > .lead { color: var(--muted); font-size: 1.02rem; margin-bottom: 20px; }
+.detail-section h3 {
+  font-size: 1.1rem; margin: 26px 0 8px; letter-spacing: -0.01em;
+}
+.detail-section p { font-size: 1.03rem; color: var(--body); }
+.detail-section p + p { margin-top: 1em; }
+.detail-section strong { color: var(--ink); font-weight: 600; }
+
+/* Contribution list (rich bullets with headline + detail) */
+.do-list { list-style: none; display: flex; flex-direction: column; gap: 18px; margin-top: 18px; }
+.do-list li {
+  position: relative; padding-left: 30px; font-size: 1.02rem; color: var(--body);
+}
+.do-list li::before {
+  content: ""; position: absolute; left: 0; top: 7px;
+  width: 14px; height: 14px; border-radius: 5px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+.do-list li strong { display: block; color: var(--ink); font-size: 1.03rem; margin-bottom: 2px; }
+
+/* Definition / concept callout */
+.def-callout {
+  background: var(--surface); border: 1px solid var(--border);
+  border-left: 4px solid var(--accent-2);
+  border-radius: var(--radius-sm); padding: 16px 20px; margin-top: 16px;
+  box-shadow: var(--shadow-sm);
+}
+.def-callout h4 { font-size: 0.98rem; color: var(--ink); margin-bottom: 4px; }
+.def-callout p { font-size: 0.95rem; color: var(--body); }
+.def-callout p a { font-weight: 600; }
+
+/* Link list (sources / further reading) */
+.link-list { list-style: none; display: flex; flex-direction: column; gap: 2px; margin-top: 14px; }
+.link-list li { padding: 0; }
+.link-list a {
+  display: flex; align-items: baseline; gap: 10px;
+  padding: 11px 14px; border-radius: var(--radius-sm);
+  border: 1px solid var(--border); background: var(--surface);
+  font-weight: 600; font-size: 0.96rem;
+  transition: border-color 0.15s, background 0.15s, transform 0.15s;
+}
+.link-list a:hover { border-color: var(--accent); background: var(--surface-2); transform: translateX(3px); text-decoration: none; }
+.link-list a .src { color: var(--muted); font-weight: 500; font-size: 0.85rem; margin-left: auto; white-space: nowrap; }
+
+/* Stat row */
+.stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr)); gap: 16px; margin-top: 18px; }
+.stat {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow-sm);
+}
+.stat .n {
+  font-size: 1.7rem; font-weight: 800; letter-spacing: -0.02em;
+  background: linear-gradient(120deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.stat .l { font-size: 0.86rem; color: var(--muted); margin-top: 2px; }
+
+/* ---------- Workflow flow diagram ---------- */
+.flow-wrap { margin-top: 18px; }
+.flow-title { font-size: 0.92rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 14px; }
+.flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px; }
+.flow-step {
+  flex: 1 1 150px; min-width: 130px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 14px 16px;
+  box-shadow: var(--shadow-sm); position: relative;
+  transition: border-color 0.18s, transform 0.18s, box-shadow 0.18s;
+}
+.flow-step:hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: var(--shadow); }
+.flow-step .num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 24px; height: 24px; border-radius: 7px; margin-bottom: 8px;
+  font-size: 0.8rem; font-weight: 800;
+  background: var(--accent-soft); color: var(--accent);
+}
+.flow-step .st { display: block; font-weight: 700; color: var(--ink); font-size: 0.95rem; line-height: 1.35; }
+.flow-step .sd { display: block; font-size: 0.84rem; color: var(--muted); margin-top: 4px; line-height: 1.45; }
+.flow-arrow {
+  align-self: center; flex: 0 0 auto; color: var(--accent);
+  display: inline-flex; align-items: center;
+}
+.flow-arrow svg { width: 20px; height: 20px; }
+/* science vs business flavor */
+.flow.sci .flow-step .num { background: color-mix(in srgb, var(--accent-2) 14%, transparent); color: var(--accent-2); }
+.flow.sci .flow-arrow { color: var(--accent-2); }
+.flow.sci .flow-step:hover { border-color: var(--accent-2); }
+
+/* Related pages grid */
+.related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 16px; margin-top: 18px; }
+.related-card {
+  display: block; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow-sm);
+  transition: border-color 0.18s, transform 0.18s, box-shadow 0.18s;
+}
+.related-card:hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: var(--shadow); text-decoration: none; }
+.related-card .r-role { font-weight: 700; color: var(--ink); font-size: 1rem; }
+.related-card .r-org { font-size: 0.88rem; color: var(--muted); margin-top: 2px; }
+
+/* ---------- "How I work" mini-section on home ---------- */
+.throughline { max-width: 860px; }
+
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
   .about-grid { grid-template-columns: 1fr; gap: 28px; }
@@ -482,6 +638,13 @@ img { max-width: 100%; display: block; }
   .xp-media { border-left: none; border-top: 1px solid var(--border); flex-direction: row; }
   .xp-media img { min-height: 0; height: 190px; }
   .xp-media figcaption { border-top: none; border-left: 1px solid var(--border); display: flex; align-items: center; }
+}
+
+/* Flow diagram stacks vertically on narrower screens */
+@media (max-width: 680px) {
+  .flow { flex-direction: column; align-items: stretch; }
+  .flow-step { flex: 1 1 auto; }
+  .flow-arrow { transform: rotate(90deg); align-self: center; }
 }
 
 @media (max-width: 760px) {

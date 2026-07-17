@@ -1,6 +1,28 @@
 # Personal Website — Dylan Brown
 
-A single-page personal site (plain HTML/CSS/JS, no build step) covering about, experience, education, achievements, photos, and contact.
+A personal portfolio site (plain HTML/CSS/JS, no build step). The home page
+(`index.html`) covers about, experience, skills, education, achievements,
+photos, and contact. Each role in the experience timeline links to a dedicated
+**detail page** under `experience/` with a company overview, workflow diagrams,
+an in-depth account of the work, and external sources.
+
+## Structure
+
+```
+index.html                  Home / single-scroll portfolio
+experience/                 One detail page per role
+  billiontoone.html
+  tushir-singh-lab.html
+  scripps.html
+  handshake-ai.html
+  express-diesel.html
+  tapnit-tech.html
+css/style.css               All styling (light + dark themes via [data-theme])
+js/main.js                  Theme toggle, mobile nav, scroll-spy, scroll-reveal
+assets/
+  resume.pdf                Linked from the hero and footers
+  img/                      Web-ready images used across the site
+```
 
 ## Preview locally
 
@@ -8,19 +30,32 @@ A single-page personal site (plain HTML/CSS/JS, no build step) covering about, e
 open index.html
 ```
 
-## Filling in content
+Click any **"View full breakdown ↗"** link on an experience card to open that
+role's detail page in a new tab.
 
-All placeholder text is wrapped in `[square brackets]` inside `index.html` — search for `[` to find everything that needs replacing. Also:
+## Editing content
 
-- Drop your resume at `assets/resume.pdf`
-- Drop your headshot at `assets/headshot.jpg` (until then, an initials circle shows automatically)
-- Add gallery images to `assets/photos/` and swap the placeholder tiles in the Photos section (or delete that section)
-- Replace the LinkedIn `href="#"` links and `mailto:you@example.com` addresses (they appear in both the hero and the contact section)
+- Text content lives directly in the HTML — home content in `index.html`,
+  per-role content in the matching `experience/*.html`.
+- Drop the resume at `assets/resume.pdf`.
+- The headshot is `assets/img/headshot.jpg` (until then, an initials circle
+  shows automatically).
+- Gallery images live in `assets/img/`; originals can be kept in
+  `assets/photos/` (gitignored).
+- Shared components (workflow flow diagrams, definition callouts, link lists,
+  detail-page layout) are defined once in `css/style.css` and reused across all
+  detail pages.
 
 ## Deploy to GitHub Pages
 
+The repository is `dylanbrown-cell/personalwebsite`. Push to `main`, then in the
+GitHub repo: **Settings → Pages → deploy from `main` branch, root folder**.
+
 ```bash
-gh repo create dylanbrown-cell.github.io --public --source . --push
+git push origin main
 ```
 
-Then in the GitHub repo: Settings → Pages → deploy from `main` branch, root folder. The site serves at <https://dylanbrown-cell.github.io>.
+Because the repo is a project page (not `dylanbrown-cell.github.io`), the site
+serves at <https://dylanbrown-cell.github.io/personalwebsite/>. Relative asset
+paths (`css/…`, `js/…`, `experience/…`, and `../` from detail pages) are all
+project-relative, so they resolve correctly under that subpath.
